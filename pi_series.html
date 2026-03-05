@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<title>π Series Explorer</title>
+
+<style>
+body{
+font-family:Arial;
+text-align:center;
+margin-top:60px;
+}
+
+input{
+padding:8px;
+margin:5px;
+font-size:16px;
+}
+
+button{
+padding:10px 20px;
+font-size:16px;
+}
+
+#result{
+margin-top:20px;
+font-size:22px;
+font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>π Series Calculator</h2>
+
+<p>Enter number of terms (n) and λ</p>
+
+<input id="n" type="number" value="10">
+<input id="lambda" type="number" value="1" step="0.1">
+
+<br><br>
+
+<button onclick="compute()">Compute</button>
+
+<div id="result"></div>
+
+<script>
+
+// factorial
+function factorial(n){
+let f=1;
+for(let i=2;i<=n;i++) f*=i;
+return f;
+}
+
+// pochhammer
+function pochhammer(a,n){
+let p=1;
+for(let k=0;k<n;k++) p*=a+k;
+return p;
+}
+
+// series computation
+function compute(){
+
+let N=parseInt(document.getElementById("n").value);
+let lambda=parseFloat(document.getElementById("lambda").value);
+
+let sum=0;
+
+for(let i=1;i<=N;i++){
+
+let a=((2*i+1)**2)/(4*(i+lambda)) - i;
+
+let term=(1/factorial(i))*
+((1/(i+lambda))-(4/(2*i+1)))*
+pochhammer(a,i-1);
+
+sum+=term;
+
+}
+
+let approx=4+sum;
+let pi=Math.PI;
+
+let error=Math.abs(approx-pi);
+
+let digits=Math.abs(Math.log10(error));
+
+digits=Math.floor(digits);
+
+document.getElementById("result").innerHTML =
+"🎉 Congratulations! You matched <b>"+digits+"</b> digits of π";
+
+}
+
+</script>
+
+</body>
+</html>
